@@ -1,0 +1,29 @@
+COOBEADAM DIGITAL — VERSÃO 2 COM RÁDIO
+
+TESTE LOCAL
+1. Extraia o ZIP. Abra a pasta coobeadam-radio.
+2. Para usar o microfone, execute nessa pasta: python -m http.server 8000
+3. Abra http://localhost:8000 no navegador. Use fones no teste de áudio.
+4. Administrador: admin / AdminDemo2026
+   Responsável: João da Silva (exemplo) / TefeDemo2026
+5. Rádio > Programa: solicite horário; entre como admin e aprove. Horário de Manaus.
+6. Testar áudio permite captar o microfone, selecionar música do aparelho, ajustar volumes e ouvir a mistura localmente. Não transmite pela internet.
+7. Dados locais são fictícios e ficam no navegador. Não use dados reais. Não são sincronizados.
+
+TRANSMISSÃO ONLINE (INTEGRAÇÃO EXPERIMENTAL)
+Requer Node.js 22+, LiveKit Cloud ou servidor LiveKit, e hospedagem HTTPS para acesso pelo celular.
+1. Crie um projeto LiveKit e obtenha URL, API key e API secret.
+2. Na pasta server, copie .env.example para .env. Preencha as credenciais e substitua as senhas. Nunca envie .env ao GitHub.
+3. Execute npm install e npm start dentro de server.
+4. Abra http://localhost:3000. Para outros dispositivos use hospedagem HTTPS, com o servidor Node e LiveKit acessíveis pela internet.
+5. Na área administrativa, abra Rádio > Conectar servidor. Use a conta online correspondente ao login local. A grade online é independente da grade local; cadastre e aprove nela novamente.
+6. A conta admin-radio aprova horários. A conta joao-radio transmite somente o próprio programa aprovado e dentro do horário. O servidor emite tokens de áudio e encerra a sala no fim do horário. Ouvintes entram pelo botão Ouvir; precisam clicar novamente após o término de um programa.
+7. O administrador pode bloquear um programa para interromper a transmissão.
+8. Não bloqueie a tela durante uma transmissão; comportamento em segundo plano depende do navegador.
+
+LIMITAÇÕES
+- Integração LiveKit preparada, mas não validada com credenciais reais ou dispositivos. Não está implantada.
+- A autenticação do portal original ainda é demonstrativa. As contas online da rádio são configuradas separadamente no servidor; não há integração Firebase nem sincronização automática dos cadastros.
+- O servidor é um protótipo de instância única; antes de produção, adicionar autenticação unificada, banco de dados persistente, monitoramento, recuperação de falhas, revogação robusta de tokens e proteção contra abuso. Não publicar o portal demonstrativo com dados reais.
+- Não há programação automática, gravação ou continuidade entre programas. Não é possível reservar um intervalo que atravesse meia-noite em um único cadastro.
+- Use apenas músicas autorizadas para transmissão pública. O arquivo de fundo musical é lido localmente e não é armazenado no servidor.
